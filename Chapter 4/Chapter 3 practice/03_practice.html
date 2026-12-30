@@ -1,28 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/Chapter 3 practice/travel-agency.png" type="image/png">
     <title>Travel Form - Brij Travel</title>
+    <link rel="stylesheet" href="/Chapter 3 practice/03_practice.css">
 </head>
+
 <body>
     <div>
         <h2>Travel Information form</h2>
         <p>Start your travel Information from today and corparate travel planing.</p>
     </div>
 
-    <form action="#">
+    <form action="/upload" method="post" enctype="multipart/form-data">
         <div>
-            <label for="name">Traveler Name:</label><br>
-            <input type="text" id="name" name="travelername" required placeholder="Enter Your Name">
-            <input type="text" id="name" name="travelerlastname" required placeholder="Enter Your Last Name">
+            <label for="firstname">Traveler First Name:</label><br>
+            <input type="text" id="firstname" name="travelerfirstname" required placeholder="Enter Your First Name"><br><br>
+
+            <label for="lastname">Traveler Last Name:</label><br>
+            <input type="text" id="lastname" name="travelerlastname" placeholder="Enter Your Last Name" required>
         </div>
 
-        <div></div>
+        <br>
 
-        <button type="submit">Sumbit</button>
+        <div>
+            <label for="email">Email Address:</label><br>
+            <input type="email" id="email" name="emailaddress" placeholder="Enter Your Email" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="number">Contract Number:</label><br>
+            <input type="tel" id="number" name="contractnumber" placeholder="Enter Your Number" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="date">Travel Date:</label><br>
+            <input type="date" id="date" name="traveldate" placeholder="Enter Your Travel Date" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="text">Travel Itinerary:</label><br>
+            <textarea name="traveldetaiel" id="text" placeholder="Enter Your Travel Itinerary" required
+                rows="4"></textarea>
+        </div>
+
+        <br>
+
+        <div>
+            <p>Travel Preferences:</p>
+            <input type="checkbox" name="Preferences" id="windowseats" value="windowseats">
+            <label for="windowseats">Window Seats</label><br>
+
+            <input type="checkbox" name="Preferences" id="asialseats" value="asialseats">
+            <label for="asialseats">Asial Seats</label>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="file">Upload File:</label><br>
+            <input type="file" id="file" name="file" accept=".pdf,image/*" required>
+        </div>
+
+        <br>
+
+        <button type="submit">Submit</button>
+
     </form>
 
 </body>
+
 </html>
