@@ -1,0 +1,439 @@
+/* Basic settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
+    background: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Header */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 3%;
+    background: transparent;
+}
+
+.logo {
+    margin-right: auto;
+    white-space: nowrap;
+}
+
+.logo a {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -1.2px;
+    color: #000;
+}
+
+.logo b {
+    color: #000;
+    font-weight: 800;
+}
+
+header ul {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header ul a {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 30px;
+    background: #fff;
+    color: #111;
+}
+
+header ul li:last-child a {
+    background: #111;
+    color: #fff;
+}
+
+header ul a:hover {
+    opacity: 0.85;
+}
+
+/* Hamburger menu */
+.menu-btn {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    padding: 4px;
+    line-height: 1;
+    color: #111;
+}
+
+.menu-panel {
+    position: absolute;
+    top: 60px;
+    left: 3%;
+    width: 210px;
+    background: white;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 6px 24px #0003;
+}
+
+.menu-panel[hidden] {
+    display: none;
+}
+
+.menu-panel a {
+    display: block;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.menu-panel a:hover {
+    background: #eee;
+}
+
+header .ride-link {
+    background: white;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Hero background */
+main > section:first-child {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 100vh;
+    background: #06c167;
+
+    display: grid;
+    grid-template-columns: minmax(0, 540px) 50px;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 90px 20px 50px;
+}
+
+/* Hero image fills the background */
+main > section:first-child > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -1;
+}
+
+/* Hero heading */
+main > section:first-child > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: clamp(34px, 3vw, 54px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.15;
+    margin-bottom: 30px;
+}
+
+/* Search input */
+main > section:first-child > input {
+    grid-column: 1;
+    width: 100%;
+    height: 50px;
+
+    border: none;
+    border-radius: 30px;
+    background: #fff;
+
+    padding: 0 22px;
+    font-size: 16px;
+    color: #111;
+    outline: none;
+}
+
+main > section:first-child > input:focus {
+    box-shadow: 0 0 0 3px #111;
+}
+
+/* Search arrow */
+main > section:first-child > button {
+    grid-column: 2;
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    font-size: 18px;
+}
+
+main > section:first-child > button:hover {
+    background: #333;
+}
+
+/* Account box below search */
+.account-box {
+    grid-column: 1 / -1;
+    justify-self: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 10px;
+    padding: 16px 24px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.account-box a {
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #111;
+    color: white;
+}
+
+.account-box a:last-child {
+    background: #fff;
+    color: #111;
+}
+
+/* Location button */
+.location-btn {
+    grid-column: 1 / -1;
+    justify-self: center;
+    background: #ffffffdd;
+    color: #111;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+.search-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.search-message:empty {
+    display: none;
+}
+
+/* Restaurant, grocery and alcohol sections */
+.restaurants,
+.grocerystore,
+.alcohol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: center;
+    column-gap: 6%;
+    row-gap: 12px;
+
+    padding: 70px 8%;
+    min-height: 360px;
+    background: #fff;
+}
+
+.restaurants h2,
+.grocerystore h2,
+.alcohol h2 {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.restaurants p,
+.grocerystore p,
+.alcohol p {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    font-size: 20px;
+    line-height: 1.4;
+    color: #333;
+}
+
+.restaurants img,
+.grocerystore img,
+.alcohol img {
+    grid-column: 2;
+    grid-row: 1 / 3;
+
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+}
+
+/* Grocery image on left */
+.grocerystore {
+    background: #f6f6f6;
+}
+
+.grocerystore img {
+    grid-column: 1;
+}
+
+.grocerystore h2,
+.grocerystore p {
+    grid-column: 2;
+}
+
+/* Footer */
+footer {
+    background: #111;
+    color: white;
+    padding: 45px 8% 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px 80px;
+}
+
+footer li {
+    margin-bottom: 14px;
+}
+
+footer a {
+    font-size: 15px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    width: 100%;
+    border-top: 1px solid #444;
+    padding-top: 18px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #aaa;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    header {
+        padding: 12px 4%;
+        gap: 8px;
+    }
+
+    .logo a {
+        font-size: 19px;
+    }
+
+    header ul {
+        gap: 6px;
+    }
+
+    header ul a {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    header .ride-link {
+        display: none;
+    }
+
+    main > section:first-child {
+        min-height: 85vh;
+        grid-template-columns: minmax(0, 1fr) 44px;
+        padding: 90px 16px 40px;
+    }
+
+    main > section:first-child > p {
+        font-size: 34px;
+        letter-spacing: -1.5px;
+        margin-bottom: 18px;
+    }
+
+    main > section:first-child > input {
+        padding: 0 14px;
+        font-size: 14px;
+    }
+
+    main > section:first-child > button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .account-box {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .restaurants,
+    .grocerystore,
+    .alcohol {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 36px 5%;
+        min-height: auto;
+    }
+
+    .restaurants p,
+    .grocerystore p,
+    .alcohol p {
+        font-size: 17px;
+    }
+
+    footer {
+        gap: 20px 35px;
+        padding: 30px 5% 20px;
+    }
+}
